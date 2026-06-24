@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Puseletso ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:Segoe UI, sans-serif;
+background:linear-gradient(135deg,#ff8fb1,#ffd6e7);
+overflow:hidden;
+}
+
+/* LOADING SCREEN */
+#loading{
+position:fixed;
+width:100%;
+height:100%;
+background:#ff4d88;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+color:white;
+font-size:22px;
+z-index:999;
+transition:1s;
+}
+
+#loading span{
+font-size:14px;
+opacity:0.8;
+margin-top:10px;
+}
+
+/* CHAT UI */
+#app{
+display:none;
+height:100vh;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.card{
+width:92%;
+max-width:520px;
+background:white;
+border-radius:25px;
+padding:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+text-align:center;
+position:relative;
+}
+
+.kitty{
+font-size:70px;
+position:absolute;
+top:-40px;
+left:50%;
+transform:translateX(-50%);
+animation:bounce 2s infinite;
+pointer-events:none;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateX(-50%) translateY(0);}
+50%{transform:translateX(-50%) translateY(-10px);}
+}
+
+h1{
+color:#ff4d88;
+font-size:22px;
+}
+
+p{
+color:#444;
+font-size:15px;
+line-height:1.5;
+}
+
+.btn{
+padding:12px 18px;
+margin:6px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+font-size:14px;
+transition:0.2s;
+}
+
+.btn:active{transform:scale(0.95);}
+
+.yes{background:#ff4d88;color:white;}
+.no{background:#ddd;position:relative;}
+
+.chatBubble{
+background:#ffe3ec;
+padding:10px 14px;
+border-radius:15px;
+margin:8px 0;
+display:inline-block;
+max-width:90%;
+}
+
+/* HEARTS */
+.heart{
+position:fixed;
+font-size:18px;
+animation:float 8s linear infinite;
+opacity:0.5;
+}
+
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);}
+}
+
+.typing{
+border-right:2px solid #ff4d88;
+white-space:nowrap;
+overflow:hidden;
+display:inline-block;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+<source src="music.mp3">
+</audio>
+
+<!-- LOADING -->
+<div id="loading">
+For Puseletso ❤️
+<span>loading feelings...</span>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+<div class="card">
+
+<div class="kitty" id="kitty">🐱🤓</div>
+
+<h1 id="title"></h1>
+<p id="text"></p>
+
+<div id="buttons"></div>
+
+</div>
+
+</div>
+
+<script>
+
+const music=document.getElementById("music");
+let started=false;
+
+document.addEventListener("click",()=>{
+if(!started){
+music.play().catch(()=>{});
+started=true;
+}
+},{once:true});
+
+/* LOADING SCREEN */
+setTimeout(()=>{
+document.getElementById("loading").style.opacity="0";
+setTimeout(()=>{
+document.getElementById("loading").style.display="none";
+document.getElementById("app").style.display="flex";
+},1000);
+},2000);
+
+/* FLOATING HEARTS */
+setInterval(()=>{
+const h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(15+Math.random()*20)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+},400);
+
+/* FOLLOW KITTY */
+document.addEventListener("mousemove",(e)=>{
+const kitty=document.getElementById("kitty");
+kitty.style.left=e.clientX/20+"px";
+kitty.style.top="-40px";
+});
+
+/* PAGES */
+const pages=[
+{
+t:"Hey Puseletso...",
+p:"Can I borrow a few moments of your time? ❤️",
+b:["Of course 😌"]
+},
+{
+t:"Quick Question...",
+p:"Did you know you randomly became one of my favorite people?",
+b:["Really? 🥹"]
+},
+{
+t:"Another Question...",
+p:"Who's the cutest person here right now?",
+b:["Me 😎","Definitely Me 😎"]
+},
+{
+t:"Important Question...",
+p:"Life gets busy... varsity, assignments... but you still cross my mind more than you should ❤️",
+b:["Aww 🥺"]
+},
+{
+t:"Final Warm-Up...",
+p:"If someone genuinely cared about you... would you give them a chance?",
+b:["Maybe 👀","Perhaps 🤭"]
+},
+{
+t:"Last Question...",
+p:"Are you ready for the final question?",
+b:["Yes 😭❤️","I Think So 🥹"]
+}
+];
+
+let i=0;
+
+const title=document.getElementById("title");
+const text=document.getElementById("text");
+const buttons=document.getElementById("buttons");
+
+function render(){
+
+const page=pages[i];
+
+title.innerText=page.t;
+text.innerText=page.p;
+buttons.innerHTML="";
+
+page.b.forEach(btxt=>{
+
+const btn=document.createElement("button");
+btn.className="btn yes";
+btn.innerText=btxt;
+
+btn.onclick=()=>{
+i++;
+if(i<pages.length){
+render();
+}else final();
+};
+
+buttons.appendChild(btn);
+
+});
+
+}
+
+function final(){
+
+title.innerHTML="";
+text.innerHTML="";
+buttons.innerHTML="";
+
+const txt="Will you be my Shinobu? ❤️";
+const h=document.createElement("h1");
+h.className="typing";
+buttons.appendChild(h);
+
+let x=0;
+const t=setInterval(()=>{
+
+h.innerHTML+=txt[x];
+x++;
+
+if(x>=txt.length){
+clearInterval(t);
+
+const yes=document.createElement("button");
+yes.className="btn yes";
+yes.innerText="YES ❤️";
+
+const no=document.createElement("button");
+no.className="btn no";
+no.innerText="NO 😭";
+
+buttons.appendChild(document.createElement("br"));
+buttons.appendChild(yes);
+buttons.appendChild(no);
+
+const msgs=[
+"Are you sure? 😭",
+"Nope 😂",
+"Try again 🥺",
+"Puseletso 😭",
+"Catch me 😎",
+"Wrong button 💀"
+];
+
+no.addEventListener("mouseover",escapeNo);
+no.addEventListener("click",escapeNo);
+
+function escapeNo(){
+no.style.position="fixed";
+no.style.left=Math.random()*90+"vw";
+no.style.top=Math.random()*90+"vh";
+no.innerText=msgs[Math.floor(Math.random()*msgs.length)];
+}
+
+yes.onclick=success;
+
+}
+
+},70);
+
+}
+
+function success(){
+
+document.body.innerHTML=`
+<div style="height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(135deg,#ff8fb1,#ffd6e7);">
+
+<div style="font-size:70px">🐱🤓</div>
+
+<h1 style="color:#ff4d88">YAYYYYY ❤️🎉</h1>
+
+<p style="max-width:400px;color:#333">
+Puseletso...<br><br>
+You made me really happy ❤️<br><br>
+Varsity may separate us sometimes...<br>
+but I’ll make sure we fix everything when I come back.<br><br>
+The laughs, the talks, the memories.<br><br>
+Thank you for saying yes ❤️
+</p>
+
+</div>
+`;
+
+confetti();
+
+}
+
+function confetti(){
+
+for(let i=0;i<120;i++){
+
+const c=document.createElement("div");
+c.style.position="fixed";
+c.style.width="8px";
+c.style.height="8px";
+c.style.left=Math.random()*100+"vw";
+c.style.top="-10px";
+c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+c.style.borderRadius="50%";
+
+document.body.appendChild(c);
+
+let y=-10;
+
+const fall=setInterval(()=>{
+y+=5;
+c.style.top=y+"px";
+if(y>window.innerHeight){
+clearInterval(fall);
+c.remove();
+}
+},20);
+
+}
+
+}
+
+render();
+
+</script>
+
+</body>
+</html>
